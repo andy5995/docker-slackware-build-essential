@@ -269,8 +269,8 @@ RUN /bin/bash -c 'git init slapt-get && cd slapt-get && git remote add origin ht
 # This just tests to make sure some basic development tools are
 # installed and their dependencies are satisfied.
 ARG CURL_MAJ=8
-ARG CURL_MIN=14
-ARG CURL_PATCH=1
+ARG CURL_MIN=24
+ARG CURL_PATCH=0
 ARG CURL_VER=${CURL_MAJ}.${CURL_MIN}.${CURL_PATCH}
 RUN /bin/bash -c 'cd /tmp \
   && curl -LO https://github.com/curl/curl/releases/download/curl-${CURL_MAJ}_${CURL_MIN}_${CURL_PATCH}/curl-$CURL_VER.tar.xz \
