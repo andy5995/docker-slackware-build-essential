@@ -21,6 +21,24 @@ If you're not familiar with any of these, see the pages linked. You may also
 post a question in the
 [Discussions](https://github.com/andy5995/docker-slackware-build-essential/discussions).
 
+## Newer CMake
+
+Slackware 15.0 ships cmake 3.21. The image also has cmake 3.31 from
+SlackBuilds.org
+([cmake-opt](https://slackbuilds.org/repository/15.0/development/cmake-opt/)),
+installed in `/opt/cmake-opt`. Which one runs depends on `PATH`.
+
+A login shell (`bash -l`, the image's default command) puts
+`/opt/cmake-opt/bin` first, so `cmake` is 3.31. Other shells, such as GitHub
+Actions `run:` steps, get 3.21. To use 3.31 in a shell:
+
+    export PATH="/opt/cmake-opt/bin:$PATH"
+
+In a GitHub workflow, an `export` lasts only for that step. To use 3.31 in
+all later steps, add this step:
+
+    - run: echo /opt/cmake-opt/bin >> "$GITHUB_PATH"
+
 ## Example for use in a GitHub workflow
 
 ```yml

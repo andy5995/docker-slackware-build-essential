@@ -251,6 +251,12 @@ RUN /bin/bash -c 'curl -LO https://github.com/sbopkg/sbopkg/releases/download/$S
   installpkg $SBOPKG_NAME &&  \
   rm $SBOPKG_NAME*'
 
+# Newer cmake in /opt/cmake-opt; on PATH only in login shells (profile.d)
+RUN /bin/bash -c 'sbopkg -r && \
+  MAKEFLAGS=-j$(nproc) sbopkg -B -i cmake-opt -e stop && \
+  /opt/cmake-opt/bin/cmake --version && \
+  rm -rf /tmp/SBo /tmp/cmake-opt-*.tgz /var/cache/sbopkg/* /var/lib/sbopkg/SBo'
+
 # Install slapt-get
 RUN /bin/bash -c 'git init slapt-get && cd slapt-get && git remote add origin https://github.com/jaos/slapt-get && \
   git fetch --depth 1 origin 8b09181ae3922a33c62ab1fb4201c23a7f6e5b5c && git checkout FETCH_HEAD && \
