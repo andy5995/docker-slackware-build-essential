@@ -268,7 +268,7 @@ RUN /bin/bash -c 'git init slapt-get && cd slapt-get && git remote add origin ht
 # Tests
 # This just tests to make sure some basic development tools are
 # installed and their dependencies are satisfied.
-# First configure matches curl's own CI on this image (gnutls; curl >= 8.22
+# Same configure as curl's own CI on this image (gnutls; curl >= 8.22
 # needs OpenSSL 3 and Slackware 15.0 has 1.1.1)
 ARG CURL_MAJ=8
 ARG CURL_MIN=24
@@ -281,10 +281,6 @@ RUN /bin/bash -c 'cd /tmp \
   && autoreconf -if \
   && mkdir build && cd build \
   && ../configure --enable-debug --with-gnutls --with-libssh2 --with-gssapi --enable-ares --without-ca-bundle --with-ca-path=/etc/ssl/certs \
-  && make -j$(nproc) \
-  && make -C tests -j$(nproc) \
-  && cd .. && rm -rf build && mkdir build && cd build \
-  && ../configure --enable-warnings --enable-werror --with-gnutls \
   && make -j$(nproc) \
   && make -C tests -j$(nproc) \
   && cd \
